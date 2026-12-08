@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="si"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Success Online තක්සලාව | 7 ශ්‍රේණිය ගණිතය - සමමිතිය</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1228;color:#f7f8ff;font-family:system-ui,sans-serif;line-height:1.6}.wrap{max-width:850px;margin:20px auto;padding:12px}.hero,.card{border-radius:16px;padding:18px;margin:14px 0}.hero{background:linear-gradient(120deg,#203d78,#421a91);border:2px solid #ffd84d;text-align:center}.hero h1{color:#ffd84d}.card{background:#182544;border:1px solid #34466c}.notice{background:#223354;border-left:4px solid #ffd84d;padding:12px;border-radius:8px}label{display:block;margin:9px 0 5px;font-weight:700}input[type=text]{width:100%;padding:12px;border-radius:9px;background:#0e1932;color:white;border:1px solid #64789e;font-size:16px}.q{padding:15px 0;border-bottom:1px solid #3b4b6c}.q h3{font-size:17px}.opts{display:grid;gap:8px}.opt{display:flex;gap:9px;padding:10px;background:#111e39;border:1px solid #435678;border-radius:9px}.opt input{margin-top:5px;accent-color:#5ca8ff}button{border:0;border-radius:10px;padding:13px 18px;font-size:16px;font-weight:bold;cursor:pointer}.primary{background:#ffd84d;color:#17213a}.secondary{background:#35517d;color:white}.hidden{display:none}.small{font-size:13px;color:#c5cee4}.result{font-size:22px;color:#53dfa0;font-weight:bold}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.progress{height:8px;background:#354563;border-radius:8px}.progress span{display:block;height:100%;background:#53dfa0;width:0}
+</style></head><body><main class="wrap">
+<header class="hero"><div>Success Online තක්සලාව</div><h1>7 ශ්‍රේණිය – ගණිතය</h1><b>පළමු පාඩම : සමමිතිය</b><p>කෙටි මාර්ගගත ප්‍රශ්න පත්‍රය</p><p>ප්‍රශ්න 20යි • එක් ප්‍රශ්නයකට ලකුණු 2යි • මුළු ලකුණු 40යි</p></header>
+<section class="card" id="intro"><div class="notice">සමමිතික රූප හඳුනාගැනීම, සමමිතික අක්ෂ ගණන තේරීම සහ සරල සමමිතිය පිළිබඳ ප්‍රශ්න.</div>
+<label>ශිෂ්‍යයාගේ නම</label><input id="student" type="text" maxlength="80" placeholder="ඔබගේ නම"><label>පාසල (අත්‍යවශ්‍ය නොවේ)</label><input id="school" type="text" maxlength="100" placeholder="පාසලේ නම"><p class="small">කාලය: විනාඩි 25ක් පමණ. සියලු ප්‍රශ්නවලට පිළිතුරු තෝරන්න.</p><button class="primary" id="start">ප්‍රශ්න පත්‍රය ආරම්භ කරන්න</button></section>
+<section class="card hidden" id="quiz"><b>පිළිතුරු තෝරන්න</b> <span class="small" id="counter">0 / 20</span><div class="progress"><span id="bar"></span></div><form id="form"><div id="questions"></div><div class="actions"><button class="primary" type="submit">පිළිතුරු භාර දෙන්න</button></div></form></section>
+<section class="card hidden" id="result"><h2>ඔබගේ ප්‍රතිඵලය</h2><p class="result" id="score"></p><p id="feedback"></p><p class="small">WhatsApp පණිවිඩය විවෘත වූ පසු Send ඔබන්න.</p><div class="actions"><button class="primary" id="send">WhatsApp මඟින් ප්‍රතිඵලය යවන්න</button><button class="secondary" id="retry">නැවත උත්සාහ කරන්න</button></div></section>
+<footer class="small" style="text-align:center;padding:14px">අමිල සම්පත් | Success Online තක්සලාව | WhatsApp: 071 838 1690</footer></main>
+<script>
+const Q=[
+["සමමිතික අක්ෂයක් ඇති රූපයක් තෝරන්න.",["සාමාන්‍ය සමාන්තරාස්‍රය","සමපාද ත්‍රිකෝණය","අසමපාද ත්‍රිකෝණය","අක්‍රමවත් චතුරස්‍රය"],1],
+["සමචතුරස්‍රයක සමමිතික අක්ෂ ගණන?",["1","2","3","4"],3],
+["සෘජුකෝණාස්‍රයක සමමිතික අක්ෂ ගණන?",["1","2","3","4"],1],
+["සමපාද ත්‍රිකෝණයක සමමිතික අක්ෂ ගණන?",["1","2","3","0"],2],
+["සාමාන්‍ය අසමපාද ත්‍රිකෝණයක සමමිතික අක්ෂ ගණන?",["0","1","2","3"],0],
+["වෘත්තයක සමමිතික අක්ෂ ගණන?",["1","2","4","අනන්ත ගණනක්"],3],
+["සාමාන්‍ය සමාන්තරාස්‍රයක සමමිතික අක්ෂ ගණන?",["0","1","2","4"],0],
+["සමපාද ත්‍රිකෝණයක අක්ෂ ගණන?",["0","1","2","3"],1],
+["සමචතුරස්‍රයක සමමිතික අක්ෂයක් වන්නේ කුමක්ද?",["විකර්ණයක්","පැත්තකට සමාන්තරව මැදින් යන රේඛාව","ඉහළ කෙළවරකින් පිටතට යන රේඛාව","කිසිවක් නොවේ"],0],
+["සෘජුකෝණාස්‍රයක සමමිතික අක්ෂ වන්නේ?",["විකර්ණ දෙක","මධ්‍යයෙන් යන තිරස් හා සිරස් රේඛා","එක් විකර්ණයක්","කිසිවක් නොවේ"],1],
+["සමමිතික රූපයක අර්ධ දෙක අතර සම්බන්ධය?",["කැඩපත් ප්‍රතිබිම්බ ලෙස ගැළපේ","එකක් විශාලය","වර්ණයෙන් පමණක් සමානය","හැඩයෙන් වෙනස්ය"],0],
+["සමමිතික අක්ෂය රූපය බෙදන්නේ?",["අසමාන කොටස් දෙකකට","සමාන කැඩපත් කොටස් දෙකකට","කොටස් තුනකට","කොටස් හතරකට පමණි"],1],
+["සමචතුරස්‍රයක විකර්ණ දෙකම සමමිතික අක්ෂද?",["ඔව්","නැහැ","එකක් පමණි","දන්නේ නැහැ"],0],
+["සෘජුකෝණාස්‍රයක විකර්ණ සාමාන්‍යයෙන් සමමිතික අක්ෂද?",["ඔව්, දෙකම","නැහැ","එකක් පමණි","අක්ෂ 4කි"],1],
+["සමමිතික අක්ෂ 3ක් ඇති රූපය?",["සමචතුරස්‍රය","සෘජුකෝණාස්‍රය","සමපාද ත්‍රිකෝණය","සමාන්තරාස්‍රය"],2],
+["සමචතුරස්‍රයක සමමිතික අක්ෂ 4ක් වන්නේ?",["පැති සමාන නිසා පමණි","තිරස්, සිරස් හා විකර්ණ රේඛා සමමිතික නිසා","කෝණ සෘජු නිසා පමණි","විකර්ණ නැති නිසා"],1],
+["සමමිතික අක්ෂයක් පරීක්ෂා කිරීමට හොඳම ක්‍රමය?",["එම රේඛාව දිගේ නැමූ විට කොටස් ගැළපේද බැලීම","වර්ණය බැලීම","නම කියවීම","පැති ගණන පමණක් බැලීම"],0],
+["සමමිතික අක්ෂ 1ක් ඇති රූපය?",["සමපාද ත්‍රිකෝණය","වෘත්තය","සමචතුරස්‍රය","සෘජුකෝණාස්‍රය"],0],
+["සමමිතික අක්ෂ 2ක් ඇති රූපය?",["සමචතුරස්‍රය","සෘජුකෝණාස්‍රය (සමචතුරස්‍රයක් නොවන)","සමපාද ත්‍රිකෝණය","සාමාන්‍ය සමාන්තරාස්‍රය"],1],
+["සමමිතික අක්ෂ නොමැති රූපය?",["වෘත්තය","සමචතුරස්‍රය","සාමාන්‍ය සමාන්තරාස්‍රය","සමපාද ත්‍රිකෝණය"],2]
+];
+let attempts=0,student="",school="";const el=id=>document.getElementById(id);
+Q.forEach((q,i)=>{let d=document.createElement("div");d.className="q";let h=document.createElement("h3");h.textContent=(i+1)+". "+q[0]+" (ලකුණු 2)";d.append(h);let opts=document.createElement("div");opts.className="opts";q[1].forEach((v,j)=>{let l=document.createElement("label");l.className="opt";let r=document.createElement("input");r.type="radio";r.name="q"+i;r.value=j;r.addEventListener("change",count);let s=document.createElement("span");s.textContent=String.fromCharCode(65+j)+". "+v;l.append(r,s);opts.append(l)});d.append(opts);el("questions").append(d)});
+function count(){let n=document.querySelectorAll("#questions input:checked").length;el("counter").textContent=n+" / 20";el("bar").style.width=(n/20*100)+"%"}
+el("start").onclick=()=>{student=el("student").value.trim();school=el("school").value.trim();if(!student){alert("කරුණාකර ශිෂ්‍යයාගේ නම ඇතුළත් කරන්න.");return}el("intro").classList.add("hidden");el("quiz").classList.remove("hidden");window.scrollTo(0,0)};
+el("form").onsubmit=e=>{e.preventDefault();let a=Q.map((q,i)=>{let x=document.querySelector('input[name="q'+i+'"]:checked');return x?+x.value:-1});let missing=a.filter(x=>x<0).length;if(missing){alert("තව ප්‍රශ්න "+missing+"කට පිළිතුරු තෝරා නැහැ.");return}let correct=a.reduce((n,x,i)=>n+(x===Q[i][2]?1:0),0),marks=correct*2;attempts++;el("score").textContent=marks+" / 40 ලකුණු";el("feedback").textContent=marks>=32?"ඉතා හොඳයි!":marks>=20?"හොඳ උත්සාහයක්. තව පුහුණු වන්න.":"නැවත පාඩම අධ්‍යයනය කර පුහුණු වන්න.";el("quiz").classList.add("hidden");el("result").classList.remove("hidden");el("send").onclick=()=>{let m="Success Online තක්සලාව - 7 ශ්‍රේණිය ගණිතය: සමමිතිය\nශිෂ්‍යයා: "+student+"\nපාසල: "+(school||"සඳහන් කර නැත")+"\nලකුණු: "+marks+"/40\nනිවැරදි පිළිතුරු: "+correct+"/20\nඋත්සාහය: "+attempts;location.href="https://wa.me/94718381690?text="+encodeURIComponent(m)}};
+el("retry").onclick=()=>{if(attempts>=2){alert("ඔබට ලබා දී ඇති උත්සාහ 2 අවසන්.");return}el("result").classList.add("hidden");el("quiz").classList.remove("hidden");document.querySelectorAll("#questions input").forEach(x=>x.checked=false);count();window.scrollTo(0,0)};
+</script></body></html>
